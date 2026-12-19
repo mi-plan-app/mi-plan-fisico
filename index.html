@@ -11,7 +11,6 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mi plan">
-
 <meta name="claude:search" content="Una app personal de entrenamiento y nutrición pensada para el móvil. Muestra el entreno del día con series para registrar peso y repeticiones y temporizador de descanso, el menú del día con recetas, y un registro de comidas donde describes o fotografías lo que has comido y Claude calcula calorías y macros. Parecida a un diario de gimnasio con contador de calorías y gráfica de peso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -237,7 +236,7 @@ td.n{font-family:var(--disp);font-size:18px;font-weight:700}
 .go .s{opacity:.92;font-size:15px}
 .go .ar{font-family:var(--disp);font-size:40px;line-height:1}
 .go.done{background:var(--ink);color:var(--bg)}
-.mrow{display:grid;grid-template-columns:76px minmax(0,1fr) 52px;gap:10px;align-items:center;margin:10px 0;font-size:15px}
+.mrow{display:grid;grid-template-columns:84px minmax(0,1fr) 74px;gap:10px;align-items:center;margin:10px 0;font-size:15px}
 .mrow .bar{height:10px;background:var(--card2);border-radius:6px;overflow:hidden}
 .mrow .bar i{display:block;height:100%;background:var(--hot);border-radius:6px}
 .mrow b{font-family:var(--disp);font-size:19px;text-align:right}
@@ -372,48 +371,55 @@ function ring(pct,size,sw,stroke,track,inner){
 /* ---------- programa de entrenamiento ---------- */
 const PROG={
 ta:{n:'Torso A',f:'Empuje y tirón pesado',ex:[
- {id:'banca',n:'Press banca con barra',s:3,r:'6-8',rest:150,w:1,t:'Escápulas juntas y abajo, pies firmes. Barra apoyada en la base de la palma, encima del antebrazo, muñeca recta (no doblada hacia atrás). Usa muñequera en la derecha. Si molesta: press con mancuernas con agarre neutro.'},
+ {id:'banca',n:'Press banca con barra',s:4,r:'6-8',rest:150,w:1,t:'Escápulas juntas y abajo, pies firmes. Barra apoyada en la base de la palma, encima del antebrazo, muñeca recta (no doblada hacia atrás). Usa muñequera en la derecha. Si molesta: press con mancuernas con agarre neutro.'},
  {id:'remobarra',n:'Remo con barra',s:3,r:'8-10',rest:120,t:'Torso a unos 45°, tira hacia el ombligo. Si la muñeca se queja con la barra, haz remo con mancuerna a una mano apoyado en el banco.'},
  {id:'militar',n:'Press militar sentado con mancuernas',s:3,r:'8-10',rest:120,w:1,t:'Agarre neutro, palmas mirándose entre sí: es el más amable para la muñeca. Banco a 80-90°, no arquees la espalda.'},
  {id:'jalonv',n:'Jalón en polea alta con agarre en V',s:3,r:'10-12',rest:90,t:'Pecho arriba, lleva el agarre a la parte alta del pecho y piensa en meter los codos hacia los bolsillos.'},
- {id:'facepull',n:'Face pull en polea alta',s:3,r:'12-15',rest:60,t:'Cuerda o gomas a la altura de la cara. Tira separando las manos y termina con los pulgares hacia atrás. Salud de hombro.'},
- {id:'martillo',n:'Curl martillo con mancuernas',s:3,r:'10-12',rest:60,t:'Agarre neutro: muy cómodo para la muñeca. Sin balanceo.'},
- {id:'triceppolea',n:'Extensión de tríceps en polea alta',s:3,r:'10-12',rest:60,w:1,t:'Barra media, codos pegados. Si la barra recta molesta en la muñeca derecha, usa el agarre en V o una cuerda.'}]},
+ {id:'facepull',n:'Face pull en polea alta',s:3,r:'12-15',rest:90,t:'Cuerda o gomas a la altura de la cara. Tira separando las manos y termina con los pulgares hacia atrás. Salud de hombro.'},
+ {id:'martillo',n:'Curl martillo con mancuernas',s:3,r:'10-12',rest:90,ss:'a',t:'Agarre neutro: muy cómodo para la muñeca. Sin balanceo.'},
+ {id:'tricepcabeza',n:'Extensión de tríceps por encima de la cabeza en polea',s:3,r:'10-12',rest:90,w:1,ss:'a',t:'De espaldas a la polea, manos por encima de la cabeza con el agarre en V (o una goma anclada abajo). Codos apuntando al frente, baja hasta notar estiramiento detrás del brazo. Si molesta la muñeca derecha, usa la goma o hazlo a una mano con mancuerna en agarre neutro.'}]},
 la:{n:'Pierna A',f:'Sentadilla y cadena posterior',ex:[
  {id:'sentadilla',n:'Sentadilla trasera en rack',s:3,r:'6-8',rest:180,w:1,t:'Barra alta sobre el trapecio. Para la muñeca: agarre más ancho, pulgar por encima de la barra y muñeca recta; la carga va en la espalda, no en las manos. Profundidad que controles sin redondear.'},
  {id:'rumano',n:'Peso muerto rumano con barra',s:3,r:'8-10',rest:150,t:'Cadera atrás, barra pegada a las piernas, rodillas ligeramente flexionadas. Para cuando notes tensión fuerte en isquios. Straps si falla el agarre.'},
  {id:'bulgara',n:'Zancada búlgara con mancuernas',s:3,r:'8-10 por pierna',rest:90,t:'Pie trasero sobre el banco. Torso algo inclinado para más glúteo. Apunta reps de la pierna más débil.'},
- {id:'pullthrough',n:'Pull-through en polea baja',s:3,r:'12-15',rest:60,t:'De espaldas a la polea, cuerda entre las piernas. Bisagra de cadera y aprieta glúteos arriba.'},
- {id:'gemelo',n:'Elevación de gemelos de pie',s:3,r:'12-15',rest:60,t:'Puntas sobre un disco, mancuerna en la mano izquierda. Pausa 1 s arriba y abajo.'},
- {id:'pallof',n:'Pallof press en polea',s:3,r:'10 por lado',rest:60,t:'De lado a la polea, empuja al frente sin dejar que te gire. Core antirotación.'}]},
+ {id:'curlfem',n:'Curl femoral sentado con goma',s:3,r:'12-15',rest:90,t:'Sentado en el banco, goma anclada al rack delante de ti y enganchada detrás de los tobillos. Inclina un poco el torso hacia delante y lleva los talones bajo el banco. Vuelve lento, 2-3 segundos. En kg apunta la resistencia de la goma (o un número fijo por color).'},
+ {id:'gemelo',n:'Elevación de gemelos de pie',s:3,r:'12-15',rest:90,ss:'b',t:'Puntas sobre un disco, mancuerna en la mano izquierda. Pausa 1 s arriba y abajo.'},
+ {id:'pallof',n:'Pallof press en polea',s:3,r:'10 por lado',rest:60,ss:'b',t:'De lado a la polea, empuja al frente sin dejar que te gire. Core antirotación.'}]},
 tb:{n:'Torso B',f:'Hipertrofia de torso',ex:[
  {id:'inclinado',n:'Press inclinado con mancuernas',s:3,r:'8-10',rest:120,t:'Agarre neutro, banco a 30°. Baja controlado hasta notar estiramiento en el pecho.'},
  {id:'remopolea',n:'Remo sentado en polea baja con agarre en V',s:3,r:'10-12',rest:90,t:'Espalda neutra, lleva el agarre al abdomen y junta escápulas. No te balancees.'},
  {id:'jalonancho',n:'Jalón en polea alta con barra larga',s:3,r:'8-10',rest:90,w:1,t:'Agarre algo más ancho que hombros. Si la muñeca molesta, prueba agarre supino estrecho o vuelve al agarre en V.'},
- {id:'laterales',n:'Elevaciones laterales con mancuernas',s:3,r:'12-15',rest:60,t:'Sube hasta la altura del hombro con los codos ligeramente flexionados. Peso ligero, técnica estricta.'},
- {id:'aperturas',n:'Aperturas con mancuernas en banco plano',s:2,r:'12-15',rest:60,t:'Codos semiflexionados fijos, abre hasta notar estiramiento.'},
- {id:'curlinc',n:'Curl inclinado con mancuernas',s:3,r:'10-12',rest:60,w:1,t:'Banco a 45°. Empieza en agarre neutro y gira la palma al subir solo lo que permita la muñeca derecha.'},
- {id:'frances',n:'Press francés con mancuernas',s:3,r:'10-12',rest:60,t:'Agarre neutro. Tumbado, mancuernas hacia las sienes con codos apuntando al techo.'}]},
+ {id:'laterales',n:'Elevaciones laterales con mancuernas',s:3,r:'12-15',rest:90,t:'Sube hasta la altura del hombro con los codos ligeramente flexionados. Peso ligero, técnica estricta.'},
+ {id:'aperturas',n:'Aperturas con mancuernas en banco plano',s:3,r:'12-15',rest:90,t:'Codos semiflexionados fijos, abre hasta notar estiramiento.'},
+ {id:'curlinc',n:'Curl inclinado con mancuernas',s:3,r:'10-12',rest:90,w:1,ss:'c',t:'Banco a 45°. Empieza en agarre neutro y gira la palma al subir solo lo que permita la muñeca derecha.'},
+ {id:'frances',n:'Press francés con mancuernas',s:3,r:'10-12',rest:90,ss:'c',t:'Agarre neutro. Deja el banco a 45°, igual que en el curl, para no tener que moverlo. Recostado, mancuernas hacia las sienes con codos apuntando al techo.'}]},
 lb:{n:'Pierna B',f:'Peso muerto y glúteo',ex:[
  {id:'muerto',n:'Peso muerto convencional',s:3,r:'5',rest:180,t:'Barra sobre la mitad del pie, espalda neutra, empuja el suelo. Con straps proteges la muñeca derecha.'},
  {id:'goblet',n:'Sentadilla goblet con kettlebell',s:3,r:'10-12',rest:90,w:1,t:'Sujeta la kettlebell por los cuernos pegada al pecho, muñecas neutras. Baja profundo con el pecho arriba.'},
  {id:'hipthrust',n:'Hip thrust con barra en banco',s:3,r:'8-12',rest:90,t:'Espalda alta en el banco, barbilla al pecho, extiende cadera y aprieta 1 s arriba. Usa un pad o toalla en la barra.'},
  {id:'stepup',n:'Step-up al banco con mancuernas',s:3,r:'10 por pierna',rest:90,t:'Empuja con la pierna de arriba, sin impulsarte con la de abajo.'},
  {id:'swing',n:'Swing con kettlebell',s:4,r:'15',rest:60,t:'Bisagra explosiva de cadera, los brazos solo guían. Es tu acondicionamiento: mete ritmo.'},
- {id:'plancha',n:'Plancha sobre antebrazos',s:3,r:'30-45',u:'seg',rest:45,t:'Sobre antebrazos (no sobre las manos) para no cargar la muñeca. Glúteos y abdomen apretados.'}]},
+ {id:'gemelo',n:'Elevación de gemelos de pie',s:3,r:'12-15',rest:90,ss:'d',t:'Puntas sobre un disco, mancuerna en la mano izquierda. Baja del todo y pausa 1 s en el estiramiento.'},
+ {id:'plancha',n:'Plancha sobre antebrazos',s:3,r:'30-45',u:'seg',rest:60,ss:'d',t:'Sobre antebrazos (no sobre las manos) para no cargar la muñeca. Glúteos y abdomen apretados.'}]},
 rest:{n:'Descanso',f:'Recuperar y moverte',ex:[]}
 };
 const DAYKEYS=['ta','la','tb','lb','rest'];
-const ALLEX=Object.values(PROG).flatMap(p=>p.ex);
-const REST_TASKS=[['pasos','8.000-10.000 pasos','Caminar es la herramienta más infravalorada para perder grasa.'],['muneca','10 min de movilidad','Muñeca y hombro: círculos, flexo-extensiones y goma.'],['zona2','20-30 min de cardio suave','Opcional. Bici, cuesta o comba: puedes hablar mientras.']];
+const OLDEX=[{id:'triceppolea',n:'Extensión de tríceps en polea alta',rest:90},{id:'pullthrough',n:'Pull-through en polea baja',rest:60}];
+const ALLEX=[...new Map([...OLDEX,...Object.values(PROG).flatMap(p=>p.ex)].map(e=>[e.id,e])).values()];
+const HEAVY=['banca','remobarra','militar','sentadilla','rumano','muerto'],ISO=['facepull','martillo','tricepcabeza','laterales','aperturas','curlinc','frances','curlfem','gemelo'],CTRL=['swing','pallof','plancha'];
+function rirOf(e,ph){if(CTRL.includes(e.id))return ph.i===3?'4':'3';return(HEAVY.includes(e.id)?['3','2-3','2','4']:ISO.includes(e.id)?['3','1-2','0-1','4']:['3','2','1','4'])[ph.i]}
+function ssOn(ph){return P().super!==false&&(ph.i===1||ph.i===2)}
+function mate(e,pr,ph){return e&&e.ss&&ssOn(ph)?pr.ex.find(x=>x.ss===e.ss&&x.id!==e.id)||null:null}
+function estMin(pr,ph){let t=0;for(const e of pr.ex){const m=mate(e,pr,ph);t+=ph.sets(e.s)*(m?(e.rest+80)/2:e.rest+40)}return Math.round(t/60)}
+const REST_TASKS=[['pasos','7.000 pasos o más','A partir de ahí el beneficio extra para la salud es menor. Si llegas a 10.000, mejor para gastar.'],['muneca','10 min de movilidad','Muñeca y hombro: círculos, flexo-extensiones y goma.'],['zona2','20-30 min de cardio suave','Opcional. Bici, cuesta o comba: puedes hablar mientras.']];
 const PHASES=[['Readaptación','Sem 1-2'],['Construcción','Sem 3-6'],['Progresión','Sem 7-10'],['Descarga','Sem 11']];
 function phase(date){
   const st=parse(P().start);const w=Math.max(1,Math.floor((parse(date)-st)/864e5/7)+1);
-  if(w<=2)return{w,i:0,n:'Readaptación',rir:'3',sets:s=>Math.max(2,s-1),txt:'Vuelves tras un parón: técnica limpia y deja 3 repeticiones en reserva. Las agujetas de estas semanas son normales.'};
+  if(w<=2)return{w,i:0,n:'Readaptación',rir:'3',sets:s=>Math.max(2,s-1),txt:'Vuelves tras un parón: técnica limpia y deja 3 repeticiones en reserva. Lo perdido se recupera más rápido de lo que costó ganarlo, no hace falta forzar.'};
   const k=(w-3)%9;
-  if(k<4)return{w,i:1,n:'Construcción',rir:'2',sets:s=>s,txt:'Series completas dejando 2 en reserva. Suma una repetición o un poco de peso cada semana.'};
-  if(k<8)return{w,i:2,n:'Progresión',rir:'1-2',sets:s=>s,txt:'Aprieta más: 1-2 en reserva. Aquí es donde más fuerza ganas.'};
-  return{w,i:3,n:'Descarga',rir:'4',sets:s=>Math.max(1,Math.ceil(s/2)),txt:'Mitad de series, mismo peso, muy cómodo. Recuperas para el siguiente bloque.'};
+  if(k<4)return{w,i:1,n:'Construcción',rir:'1-3',sets:s=>s,txt:'Series completas: 2-3 en reserva en los básicos con barra y 1-2 en los ejercicios pequeños. Suma una repetición o un poco de peso cada semana.'};
+  if(k<8)return{w,i:2,n:'Progresión',rir:'0-2',sets:s=>s,txt:'Aprieta donde compensa: los ejercicios pequeños casi al fallo. En los básicos guarda 2, llegar al fallo no te da más fuerza.'};
+  return{w,i:3,n:'Descarga',rir:'4',sets:s=>Math.max(1,Math.ceil(s/2)),txt:'Mitad de series, mismo peso, muy cómodo. Bajas el volumen pero no paras: una semana entera sin entrenar resta fuerza.'};
 }
 
 /* ---------- ilustraciones (SVG dibujado aquí) ---------- */
@@ -444,9 +450,11 @@ const FIGS={
  calf:`<rect x="36" y="76" width="44" height="8" rx="2" class="e"/>`+Pl('55,74 58,46 64,74')+Ln(58,46,60,20)+Hd(60,10)+Ln(60,24,70,46)+Db(71,50)+Ln(94,66,94,40,'g')+Pl('86,48 94,40 102,48','g'),
  plank:Hd(20,57)+Pl('28,62 64,64 102,82')+Pl('30,64 30,82 46,82'),
  thrust:Ln(6,56,32,56,'e')+Ln(18,56,18,84,'e')+Hd(20,46)+Pl('28,52 64,46 84,52 84,84')+Ln(46,38,82,38,'g')+Pt(64,38,10),
+ ohext:Ln(106,4,106,84,'e')+Pl('49,84 55,54 62,84')+Ln(55,54,55,28)+Hd(57,19)+Pl('55,31 62,6 78,12')+Ln(80,13,106,78,'e')+`<circle class="gf" cx="79" cy="13" r="4"/><path class="e" d="M80 8 Q76 -2 64 0" stroke-dasharray="3 6"/>`,
+ legcurl:Ln(30,58,66,58,'e')+Ln(38,58,38,84,'e')+Ln(110,6,110,84,'e')+Ln(46,55,54,28)+Hd(57,18)+Pl('46,55 74,55 70,80')+Ln(71,76,110,62,'g')+`<path class="e" d="M92 52 Q92 74 76 82" stroke-dasharray="3 6"/>`,
  lateral:Hd(60,14)+Ln(60,22,60,52)+Pl('50,84 60,52 70,84')+Ln(60,27,32,30)+Ln(60,27,88,30)+Db(27,30)+Db(93,30)
 };
-const MAPF={banca:'bench',inclinado:'benchdb',aperturas:'fly',frances:'benchdb',remobarra:'row',remopolea:'row',militar:'ohp',jalonv:'pull',jalonancho:'pull',facepull:'cable',triceppolea:'cable',pallof:'cable',martillo:'curl',curlinc:'curl',sentadilla:'squat',goblet:'goblet',rumano:'hinge',muerto:'hinge',pullthrough:'pthru',swing:'swing',bulgara:'lunge',stepup:'lunge',gemelo:'calf',plancha:'plank',hipthrust:'thrust',laterales:'lateral'};
+const MAPF={banca:'bench',inclinado:'benchdb',aperturas:'fly',frances:'benchdb',remobarra:'row',remopolea:'row',militar:'ohp',jalonv:'pull',jalonancho:'pull',facepull:'cable',triceppolea:'cable',tricepcabeza:'ohext',curlfem:'legcurl',pallof:'cable',martillo:'curl',curlinc:'curl',sentadilla:'squat',goblet:'goblet',rumano:'hinge',muerto:'hinge',pullthrough:'pthru',swing:'swing',bulgara:'lunge',stepup:'lunge',gemelo:'calf',plancha:'plank',hipthrust:'thrust',laterales:'lateral'};
 const fig=id=>`<svg class="fig" viewBox="0 0 120 90" aria-hidden="true">${GR}${FIGS[MAPF[id]]||''}</svg>`;
 
 /* ---------- recetas ---------- */
@@ -460,10 +468,10 @@ l:{label:'Comida',items:[
  {n:'Bowl de pollo hot honey con verduras asadas',m:[62,95,14,770],tm:'Batch · 40 min para 3 raciones',ing:[['Pechuga de pollo',200,'g'],['Arroz basmati (crudo)',90,'g'],['Brócoli y pimiento',200,'g'],['Aceite de oliva',10,'ml'],['Miel',15,'g'],['Yogur griego 0%',50,'g'],['Chile, ajo en polvo y pimentón','','']],st:['Pollo en dados con pimentón, ajo, sal y un poco de aceite. Al horno o air fryer a 200 °C, 15-18 min.','Verduras en bandeja con aceite y sal, 200 °C, 20 min.','Salsa hot honey: miel templada con chile en copos y una pizca de sal. Pinta el pollo al final.','Arroz cocido. Monta los táperes con yogur con ajo y limón aparte.']},
  {n:'Burrito bowl de ternera',m:[63,92,20,800],tm:'Batch · 30 min para 3 raciones',ing:[['Carne picada de ternera 5%',180,'g'],['Arroz (crudo)',80,'g'],['Alubias negras cocidas',80,'g'],['Maíz dulce',50,'g'],['Queso rallado',30,'g'],['Yogur griego 0%',50,'g'],['Tomate, cebolla, cilantro y lima','',''],['Comino, pimentón ahumado y chipotle','','']],st:['Dora la carne con comino, pimentón, chipotle, sal y un chorro de agua.','Arroz con zumo de lima y cilantro.','Pico de gallo: tomate, cebolla y cilantro picados con lima y sal.','Crema: yogur con lima y sal. Monta arroz, carne, alubias, maíz, queso y pico.']},
  {n:'Pasta cremosa proteica con pollo',m:[70,80,14,750],tm:'20 min',ing:[['Pasta (cruda)',100,'g'],['Pechuga de pollo',150,'g'],['Requesón o cottage cheese',150,'g'],['Parmesano',15,'g'],['Espinacas',60,'g'],['Tomates secos',20,'g'],['Ajo','','']],st:['Cuece la pasta y guarda un vaso del agua de cocción.','Tritura requesón, parmesano, ajo y un chorrito del agua de cocción: es la salsa viral cremosa sin nata.','Dora el pollo en tiras, añade espinacas y tomates secos.','Mezcla todo con la pasta fuera del fuego para que la salsa no se corte.']},
- {n:'Bowl coreano de ternera con gochujang',m:[52,85,19,730],tm:'15 min',ing:[['Carne picada de ternera 5%',180,'g'],['Arroz (crudo)',85,'g'],['Salsa de soja',15,'ml'],['Gochujang (o sriracha)',15,'g'],['Miel',10,'g'],['Pepino',100,'g'],['Sésamo',5,'g'],['Ajo y jengibre','','']],st:['Pepino en rodajas con vinagre de arroz, sal y azúcar: encurtido rápido.','Dora la carne con ajo y jengibre rallados.','Añade soja, gochujang y miel y deja que caramelice 2 min.','Sirve sobre arroz con pepino y sésamo.']},
- {n:'Butter chicken ligero con basmati',m:[55,78,19,715],tm:'30 min · se congela bien',ing:[['Contramuslo de pollo sin piel',200,'g'],['Tomate triturado',150,'g'],['Yogur griego 0%',100,'g'],['Mantequilla',10,'g'],['Arroz basmati (crudo)',85,'g'],['Garam masala, cúrcuma, ajo y jengibre','','']],st:['Marina el pollo en la mitad del yogur con especias (mínimo 15 min).','Dóralo en la mantequilla.','Añade tomate y especias, cuece 15 min.','Fuera del fuego, el resto del yogur para dar cremosidad. Con basmati.']}]},
+ {n:'Bowl coreano de ternera con gochujang',m:[60,81,23,775],tm:'15 min',ing:[['Carne picada de ternera 5%',180,'g'],['Arroz (crudo)',70,'g'],['Edamame sin vaina',80,'g'],['Salsa de soja',15,'ml'],['Gochujang (o sriracha)',15,'g'],['Miel',10,'g'],['Pepino',100,'g'],['Sésamo',5,'g'],['Ajo y jengibre','','']],st:['Pepino en rodajas con vinagre de arroz, sal y azúcar: encurtido rápido.','Dora la carne con ajo y jengibre rallados.','Añade soja, gochujang y miel y deja que caramelice 2 min.','Cuece el edamame 4 min. Sirve todo sobre arroz con pepino y sésamo.']},
+ {n:'Butter chicken ligero con garbanzos',m:[60,76,21,750],tm:'30 min · se congela bien',ing:[['Contramuslo de pollo sin piel',200,'g'],['Tomate triturado',150,'g'],['Yogur griego 0%',100,'g'],['Mantequilla',10,'g'],['Garbanzos cocidos',80,'g'],['Arroz basmati (crudo)',60,'g'],['Garam masala, cúrcuma, ajo y jengibre','','']],st:['Marina el pollo en la mitad del yogur con especias (mínimo 15 min).','Dóralo en la mantequilla.','Añade tomate, garbanzos y especias, cuece 15 min.','Fuera del fuego, el resto del yogur para dar cremosidad. Con basmati.']}]},
 s:{label:'Merienda',items:[
- {n:'Skyr con granola y miel',m:[30,38,5,315],tm:'2 min',ing:[['Skyr o yogur griego 0%',250,'g'],['Granola',30,'g'],['Miel',10,'g']],st:['Todo al bol. Fácil y llena mucho.']},
+ {n:'Skyr con granola, chía y frutos rojos',m:[32,45,8,400],tm:'2 min',ing:[['Skyr o yogur griego 0%',250,'g'],['Granola',30,'g'],['Frutos rojos congelados',80,'g'],['Semillas de chía',10,'g'],['Miel',10,'g']],st:['Todo al bol. Con la chía y la fruta llena mucho más.']},
  {n:'Batido de proteína con plátano',m:[34,43,6,360],tm:'2 min',ing:[['Proteína whey',30,'g'],['Leche semidesnatada',300,'ml'],['Plátano',120,'g']],st:['Batidora o shaker. Ideal justo después de entrenar.']},
  {n:'Tortitas de arroz con requesón y fresas',m:[21,42,6,315],tm:'3 min',ing:[['Tortitas de arroz',3,'u'],['Requesón o cottage cheese',150,'g'],['Fresas',100,'g'],['Miel',10,'g']],st:['Unta requesón, fresas en láminas y un hilo de miel.']}]},
 d:{label:'Cena',items:[
@@ -474,8 +482,11 @@ d:{label:'Cena',items:[
  {n:'Fajitas de pollo a la bandeja',m:[59,63,24,715],tm:'25 min',ing:[['Pechuga de pollo',200,'g'],['Pimiento y cebolla',200,'g'],['Aceite de oliva',10,'ml'],['Tortillas de trigo pequeñas',3,'u'],['Yogur griego 0%',50,'g'],['Aguacate',30,'g'],['Especias fajitas','','']],st:['Pollo y verduras en tiras con aceite y especias en una bandeja.','Horno a 220 °C 20 min, removiendo a mitad.','Tortillas calientes, yogur con lima y aguacate.']},
  {n:'Pollo teriyaki con arroz',m:[60,80,10,680],tm:'20 min',ing:[['Contramuslo de pollo sin piel',180,'g'],['Arroz (crudo)',85,'g'],['Salsa de soja',20,'ml'],['Miel',10,'g'],['Brócoli',150,'g'],['Sésamo',5,'g'],['Ajo y jengibre','','']],st:['Dora el pollo en dados.','Añade soja, miel, ajo y jengibre y reduce hasta que brille.','Brócoli al vapor y arroz. Sésamo por encima.']}]}
 };
-const MENU=[{b:3,l:4,s:0,d:4},{b:0,l:0,s:1,d:1},{b:1,l:0,s:1,d:4},{b:2,l:1,s:0,d:0},{b:0,l:1,s:1,d:2},{b:3,l:3,s:1,d:3},{b:2,l:2,s:2,d:1}];
+const MENU=[{b:3,l:4,s:0,d:4},{b:0,l:0,s:0,d:1},{b:1,l:0,s:1,d:4},{b:2,l:1,s:0,d:0},{b:0,l:1,s:1,d:2},{b:3,l:3,s:0,d:3},{b:2,l:2,s:2,d:1}];
 const SLOTS=['b','l','s','d'];
+const FIB={'Copos de avena':10,'Frutos rojos congelados':4,'Frutos rojos':4,'Crema de cacahuete':7,'Tortilla de trigo grande':4,'Aguacate':6.7,'Plátano':2.6,'Pan de masa madre':3,'Arroz basmati (crudo)':1.2,'Arroz (crudo)':1.2,'Brócoli y pimiento':2.4,'Brócoli':2.6,'Alubias negras cocidas':8,'Garbanzos cocidos':7,'Edamame sin vaina':5,'Semillas de chía':34,'Maíz dulce':2.5,'Pasta (cruda)':3.2,'Espinacas':2.2,'Tomates secos':12,'Pepino':.6,'Sésamo':11,'Tomate triturado':1.5,'Granola':7,'Fresas':2,'Patata':2,'Champiñones':1,'Pimiento y cebolla':1.9};
+const FIBU={'Tortitas de arroz':.3,'Tortillas de trigo pequeñas':1.2,'Tortillas de trigo grandes':2.4};
+function fiber(r){const f=factor();return r.ing.reduce((a,i)=>a+(i[2]==='u'?(FIBU[i[0]]||0)*i[1]:(FIB[i[0]]||0)*(+i[1]||0)/100*f),0)}
 const LOGSLOTS=[['b','Desayuno'],['l','Comida'],['s','Merienda'],['d','Cena'],['x','Picoteo']];
 
 /* ---------- datos ---------- */
@@ -489,7 +500,7 @@ function put(id,obj){
   if(mode==='db'&&db){clearTimeout(wt[id]);dirty.add(id);
     wt[id]=setTimeout(async()=>{try{await db.doc(base+'/'+id).set(JSON.parse(JSON.stringify(obj)))}catch(e){toast('No se pudo guardar en la nube; queda en este móvil')}dirty.delete(id)},500)}
 }
-function P(){const p=S.profile;if(p&&!p.age28&&p.age===30&&p.assumed){p.age=28;p.age28=1}return p||{sex:'h',age:28,age28:1,h:183,w:90,act:1.55,def:400,start:monday(today()),sched:['rest','ta','la','rest','tb','lb','rest'],assumed:true}}
+function P(){const p=S.profile;if(p&&!p.age28&&p.age===30&&p.assumed){p.age=28;p.age28=1}if(p&&!p.ev1){p.ev1=1;if(p.def===400){p.def=300;p.moved=1}else if(p.def===550)p.def=500}return p||{sex:'h',age:28,age28:1,ev1:1,h:183,w:90,act:1.55,def:300,start:monday(today()),sched:['rest','ta','la','rest','tb','lb','rest'],assumed:true}}
 function macros(){const p=P();const bmr=10*p.w+6.25*p.h-5*p.age+(p.sex==='m'?-161:5);const tdee=bmr*p.act;const kcal=p.kcal||Math.round((tdee-p.def)/50)*50;const pr=Math.round(p.w*2);const fat=Math.round(p.w*.8);const carb=Math.max(0,Math.round((kcal-pr*4-fat*9)/4));return{bmr,tdee,kcal,pr,fat,carb}}
 function W(d){return S['w-'+d]||{d,type:P().sched[parse(d).getDay()]||'rest',ex:{}}}
 function M(d){const m=S['m-'+d]||{d};m.eat=m.eat||{};m.swap=m.swap||{};m.log=m.log||[];return m}
@@ -550,9 +561,10 @@ function viewHoy(){
   ${ses&&!ses.run&&sesMs(w)>0?`<button class="iconbtn" data-act="sesreset" aria-label="Poner a cero">${ICON.x}</button>`:''}
   <button class="btn ${ses&&ses.run?'ghost':'hot'}" data-act="ses">${ses&&ses.run?'Pausar':sesMs(w)>0?'Seguir':'Empezar'}</button></div>
   <div class="lbl" style="margin-top:14px">Descanso manual</div><div class="presets">${[45,60,90,120,180].map(s=>`<button data-act="rt" data-s="${s}" aria-label="Descanso de ${mmss(s)}">${mmss(s)}</button>`).join('')}</div>
-  <div class="toggle"><span>Descanso automático al marcar cada serie</span><button class="sw" role="switch" aria-checked="${auto}" data-act="auto" aria-label="Descanso automático"></button></div></section>`;
+  <div class="toggle"><span>Descanso automático al marcar cada serie</span><button class="sw" role="switch" aria-checked="${auto}" data-act="auto" aria-label="Descanso automático"></button></div>
+  <div class="toggle"><span>Superseries en los ejercicios pequeños (desde la semana 3)</span><button class="sw" role="switch" aria-checked="${P().super!==false}" data-act="super" aria-label="Superseries"></button></div></section>`;
   h+=mobilityCard(false);
-  h+=`<div class="sec">Ejercicios <small>${pr.ex.length} ejercicios · ~${Math.round(pr.ex.reduce((a,e)=>a+ph.sets(e.s)*(e.rest+40),0)/60)} min</small></div>`;
+  h+=`<div class="sec">Ejercicios <small>${pr.ex.length} ejercicios · ~${estMin(pr,ph)} min</small></div>`;
   pr.ex.forEach((e,i)=>h+=exCard(e,i,w,ph));
   h+=`<section class="card ${w.fin?'fin':''}"><h3 style="font-size:24px">${w.fin?'Entreno completado':'Cerrar el entreno'}</h3>
   ${w.fin?`<p class="mute" style="margin:4px 0 0">${fmtN(volume(w))} kg movidos · ${countDone(w)} series${sesMs(w)?' · '+hms(sesMs(w)):''}</p>`:'<p class="mute" style="margin:4px 0 0">Apunta cómo te has sentido y cualquier molestia.</p>'}
@@ -585,8 +597,8 @@ function exCard(e,idx,w,ph){
   }
   return `<article class="card ex ${done?'done':''} ${open?'open':''}" id="ex-${e.id}">
   <button class="exh" data-act="open" data-ex="${e.id}" aria-expanded="${open}"><span class="badge">${done?'✓':idx+1}</span><span class="t"><h3>${esc(e.n)}</h3><div class="s">${esc(sub)}</div></span>${ICON.chev}</button>
-  <div class="exb">${last?`<div class="prev"><div class="lbl">Última vez · ${esc(fdate(last.d))}</div><div class="pv">${last.sets.map((s,i)=>`<span><small>S${i+1}</small><b>${fmtN(s.kg||0)}</b> kg × <b>${s.reps||0}</b></span>`).join('')}</div></div>`:''}<div class="pills"><span class="pill">${n} × ${esc(e.r)} ${unit}</span><span class="pill">RIR ${ph.rir}</span><span class="pill">${mmss(e.rest)} descanso</span>${e.w?'<span class="pill w">Muñeca</span>':''}${up?'<span class="pill up">Toca subir peso</span>':''}</div>
-  ${last?'':`<p class="last">Primera vez: elige un peso con el que te sobren ${ph.rir} reps.</p>`}
+  <div class="exb">${last?`<div class="prev"><div class="lbl">Última vez · ${esc(fdate(last.d))}</div><div class="pv">${last.sets.map((s,i)=>`<span><small>S${i+1}</small><b>${fmtN(s.kg||0)}</b> kg × <b>${s.reps||0}</b></span>`).join('')}</div></div>`:''}<div class="pills"><span class="pill">${n} × ${esc(e.r)} ${unit}</span><span class="pill">RIR ${rirOf(e,ph)}</span><span class="pill">${mmss(e.rest)} descanso</span>${mate(e,PROG[w.type],ph)?`<span class="pill">Superserie con ${esc(mate(e,PROG[w.type],ph).n.split(' ').slice(0,2).join(' ').toLowerCase())}</span>`:''}${e.w?'<span class="pill w">Muñeca</span>':''}${up?'<span class="pill up">Toca subir peso</span>':''}</div>
+  ${last?'':`<p class="last">Primera vez: elige un peso con el que te sobren ${rirOf(e,ph)} reps.</p>`}
   <details class="tip"><summary>Ver explicación del ejercicio</summary><div class="figbox">${fig(e.id)}</div><p>${esc(e.t)}</p></details>
   <div class="sh"><span></span><span>kg</span><span>${unit}</span><span></span></div>${rs}
   <button class="add" data-act="add" data-ex="${e.id}">+ Añadir serie</button></div></article>`;
@@ -641,6 +653,8 @@ function viewComida(){
   <label>Carbos (g)<input id="mc" inputmode="numeric"></label><label>Grasa (g)<input id="mf" inputmode="numeric"></label></div>
   <button class="btn full" data-act="manual" style="margin-top:10px">Añadir</button></details>`;
   h+=`<div class="sec">Menú del plan <small>toca ✓ cuando lo comas</small></div>`;
+  const fb=Math.round(SLOTS.reduce((a,s)=>a+fiber(mealOf(cur,s).r),0));
+  h+=`<section class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>Fibra del menú de hoy</b><span class="mute">unos ${fb} g de 25 g</span></div><div class="kbar"><i style="width:${Math.min(100,fb/25*100)}%"></i></div>${fb<25?'<p class="mute" style="margin:8px 0 0">Añade una pieza de fruta o una ensalada grande.</p>':''}</section>`;
   for(const s of SLOTS){
     const{r}=mealOf(cur,s);const v=scaled(r);const ok=!!m.eat[s];
     h+=`<article class="card"><div class="meal ${ok?'ok':''}"><div style="flex:1"><div class="slot">${MEALS[s].label} · ${esc(r.tm)}</div><h3>${esc(r.n)}</h3>
@@ -651,11 +665,11 @@ function viewComida(){
   }
   h+=`<div class="sec">Batch cooking</div><section class="card"><p class="mute" style="margin-top:0">Dos sesiones cortas y comes bien toda la semana sin vivir en la cocina.</p>
   <h3 style="font-size:21px">Domingo · 75 min</h3><ol><li>Arroz para 5 raciones (450 g en crudo). Aguanta 4 días en nevera.</li><li>Pollo hot honey ×2 y verduras asadas en la misma bandeja de horno.</li><li>Carne del burrito bowl ×2 y pico de gallo.</li><li>3 tarros de overnight oats.</li></ol>
-  <h3 style="font-size:21px;margin-top:12px">Miércoles · 30 min</h3><ol><li>Butter chicken doble: una ración para el domingo al congelador.</li><li>Lava y corta verduras para fajitas y bowls del finde.</li></ol>
+  <h3 style="font-size:21px;margin-top:12px">Miércoles · 30 min</h3><ol><li>Butter chicken con garbanzos doble: una ración para el domingo al congelador.</li><li>Lava y corta verduras para fajitas y bowls del finde.</li></ol>
   <p class="mute">Cantidades de cada receta ya ajustadas a tus ${macros().kcal} kcal.</p></section>`;
   h+=`<details class="card"><summary><b>Lista de la compra de esta semana</b></summary><ul class="clean" style="margin-top:10px">${shopping().map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <button class="btn ghost full" data-act="copyshop">Copiar lista</button></details>`;
-  h+=`<section class="card"><h3 style="font-size:21px">Reglas que importan</h3><ul class="clean"><li>Llega a tu proteína cada día: es lo que permite perder grasa sin perder músculo.</li><li>2-3 litros de agua y fruta o verdura en cada comida.</li><li>Una comida libre a la semana: sin culpa, sin atracón.</li><li>Si un día te pasas, el siguiente sigue el plan normal. No compenses.</li></ul></section>`;
+  h+=`<section class="card"><h3 style="font-size:21px">Reglas que importan</h3><ul class="clean"><li>Llega a tu proteína cada día: es lo que permite perder grasa sin perder músculo.</li><li>Fruta, verdura o legumbre en cada comida: buscamos 25 g de fibra al día o más.</li><li>Cocina tú la mayor parte. Con comida poco procesada es más fácil comer menos sin pasar hambre.</li><li>El salmón de los jueves cubre tu omega-3 de la semana. Si lo cambias, usa sardinas o un suplemento de EPA y DHA (250 mg al día; los hay de algas).</li><li>Una comida libre a la semana: sin culpa, sin atracón.</li><li>Si un día te pasas, el siguiente sigue el plan normal. No compenses.</li></ul></section>`;
   return h;
 }
 function ingTxt(i){const f=factor();let[q,u]=[i[1],i[2]];if(u==='g'||u==='ml')q=Math.max(5,Math.round(q*f/5)*5);return(q!==''?q+(u==='u'?' ud':' '+u)+' · ':'')+i[0]}
@@ -738,6 +752,23 @@ function drawChart(){
 }
 
 /* ---------- PLAN ---------- */
+const EVID=[
+['Déficit de 300 kcal','Antes 400','Un déficit de unas 500 kcal al día anuló la ganancia de músculo en el análisis conjunto. La fuerza sí siguió subiendo. Con 300 pierdes grasa más despacio, pero dejas margen para ganar músculo.','media',[['Murphy y Koehler 2022','34623696']]],
+['Proteína en 2 g por kilo','Sin cambios','De media no se ven mejoras por encima de 1,6 g/kg al día. Dejamos 2 porque estás en déficit y ahí suele convenir algo más.','alta',[['Morton 2018','28698222'],['Nunes 2022','35187864']]],
+['Más series donde faltaban','Pecho de 8 a 10, gemelo de 3 a 6','Más series semanales dan más músculo, con rendimientos decrecientes. Contar media serie para los músculos que ayudan es lo que mejor predice el resultado.','alta',[['Pelland 2026','41343037']]],
+['Cerca del fallo solo en lo pequeño','RIR distinto por ejercicio','El músculo crece más cuanto más cerca del fallo acabas. La fuerza mejora igual dejando repeticiones, así que en los básicos no merece la pena arriesgar.','media',[['Robinson 2024','38970765']]],
+['Descansos de 90 segundos','Antes 60 en ejercicios pequeños','Descansar más de 60 segundos da una pequeña ventaja. A partir de 90 no se aprecia diferencia para ganar músculo.','media',[['Singer 2024','39205815']]],
+['Superseries de músculos opuestos','Nuevo, desde la semana 3','Ahorran tiempo con resultados similares. Cansan más, por eso no las uso en la readaptación. Puedes apagarlas en la vista de lista del entreno.','media',[['Superseries, metaanálisis 2025','39903375']]],
+['Tríceps por encima de la cabeza','Sustituye a la extensión hacia abajo','El tríceps creció un 20% frente a un 14% con los brazos abajo, en un solo estudio pequeño.','baja',[['Maeo 2022','35819335']]],
+['Curl femoral sentado','Sustituye al pull-through','Tu plan no tenía ninguna flexión de rodilla. Sentado, el femoral creció un 14% frente a un 9% tumbado. El estudio usó máquina y tú usarás goma.','baja',[['Maeo 2021','33009197']]],
+['Descarga sin parar del todo','Sin cambios','Parar una semana entera restó fuerza de piernas y no mejoró el músculo. Por eso la descarga reduce series pero mantiene el peso.','media',[['Coleman 2024','38274324']]],
+['Volver tras un parón','Sin cambios','Tras 10 semanas parados, el músculo y la fuerza volvieron rápido en las primeras 5 semanas. Eran personas sin experiencia y tu parón ha sido más largo.','media',[['Halonen 2024','39364857']]],
+['Dormir 7 horas o más','Nuevo hábito diario','Con 5,5 horas de sueño en la cama, frente a 8,5, se perdió un 55% menos de grasa y un 60% más de masa magra. Fueron solo 10 personas durante 14 días.','baja',[['Nedeltcheva 2010','20921542']]],
+['7.000 pasos','Antes 8.000-10.000','7.000 pasos se asocian a mejoras claras de salud. 10.000 sigue siendo buen objetivo si ya te mueves. Son estudios de observación, no demuestran causa.','media',[['Ding 2025','40713949']]],
+['Creatina, opcional','Nuevo hábito diario','Con pesas, sumó unos 4 kg en fuerza de torso y 11 en pierna frente a placebo en menores de 50. Es segura en personas sanas.','alta',[['Menores de 50, 2024','39519498'],['ISSN 2017','28615996']]],
+['Cardio suave','Sin cambios','Combinar cardio y pesas no frena el músculo ni la fuerza máxima.','alta',[['Schumann 2022','34757594']]],
+['Cocinar con poco procesado','Más fibra en el menú','Con comida poco procesada se perdió un 2% de peso en 8 semanas, frente a un 1% con ultraprocesados. Además he subido la fibra con garbanzos, edamame y chía.','media',[['Dicken 2025','40760353']]]
+];
 function heroPlan(){const mc=macros();return `<div class="eyebrow">Tu objetivo</div><h1>Recomposición</h1><p>Perder grasa y ganar músculo a la vez</p>
 <div class="mbars"><div><b>${mc.kcal}</b>kcal al día</div><div><b>${mc.pr} g</b>proteína</div><div><b>4 días</b>de entreno</div></div>`}
 function viewPlan(){
@@ -750,31 +781,36 @@ function viewPlan(){
   <label>Altura (cm)<input id="p-h" inputmode="numeric" value="${p.h}"></label>
   <label>Peso (kg)<input id="p-w" inputmode="decimal" value="${p.w}"></label>
   <label>Actividad diaria<select id="p-act">${opt(1.45,'Trabajo sentado',p.act)}${opt(1.55,'Moderada',p.act)}${opt(1.65,'Trabajo activo',p.act)}</select></label>
-  <label>Objetivo<select id="p-def">${opt(250,'Recomposición suave',p.def)}${opt(400,'Recomposición',p.def)}${opt(550,'Definir más rápido',p.def)}${opt(0,'Mantener',p.def)}</select></label>
+  <label>Objetivo<select id="p-def">${opt(250,'Recomposición suave',p.def)}${opt(300,'Recomposición (recomendado)',p.def)}${opt(400,'Perder grasa algo más rápido',p.def)}${opt(500,'Definir (límite)',p.def)}${opt(0,'Mantener',p.def)}</select></label>
   <label style="grid-column:1/-1">Inicio del programa<input id="p-start" type="date" value="${p.start}"></label></div>
   <h3 style="margin-top:16px;font-size:20px">Días de entreno</h3><div class="f" style="margin-top:8px">${[1,2,3,4,5,6,0].map(d=>`<label>${DOW[d]}<select id="p-d${d}">${DAYKEYS.map(k=>opt(k,PROG[k].n,p.sched[d])).join('')}</select></label>`).join('')}</div>
   <button class="btn full hot" data-act="saveprof" style="margin-top:14px">Guardar y recalcular</button></section>`;
   h+=`<div class="sec">Tus números</div><section class="card"><div class="stats"><div><b>${Math.round(mc.tdee)}</b><span>Gasto diario</span></div><div><b>${mc.kcal}</b><span>Objetivo kcal</span></div><div><b>${mc.carb} g</b><span>Carbohidratos</span></div></div>
   ${p.kcal?`<div class="banner" style="margin:12px 0 0">Objetivo ajustado con tu tendencia real: ${p.kcal} kcal. <button class="lnk" data-act="resetkcal" style="color:inherit;text-decoration:underline">Volver al cálculo</button></div>`:''}
-  <p class="mute" style="margin-bottom:0">Proteína 2 g/kg (${mc.pr} g), grasa 0,8 g/kg (${mc.fat} g) y el resto carbohidratos. Recalcula cada vez que bajes 3-4 kg.</p></section>`;
+  <p class="mute" style="margin-bottom:0">Proteína 2 g/kg (${mc.pr} g), grasa 0,8 g/kg (${mc.fat} g) y el resto carbohidratos. Déficit de ${p.def} kcal: ${p.def?`a ese ritmo bajarías unos ${fmtN(p.def*7/7700)} kg por semana`:'mantienes peso'}. Recalcula cada vez que bajes 3-4 kg.</p></section>`;
+  h+=`<div class="sec" id="ciencia">Qué dice la ciencia</div><section class="card"><p class="mute" style="margin-top:0">Lo que he cambiado en tu plan y el estudio que hay detrás. Revisado en diciembre de 2026. La confianza es mi valoración.</p>${EVID.map(([t,c,w,k,l])=>`<details class="recipe"><summary><b>${esc(t)}</b><div class="mute">${esc(c)}</div></summary><p style="margin:6px 0">${esc(w)}</p><p class="mute" style="margin:0 0 12px">Confianza ${k} · ${l.map(([n,i])=>`<a href="https://pubmed.ncbi.nlm.nih.gov/${i}/" target="_blank" rel="noopener" style="color:var(--hotink)">${esc(n)}</a>`).join(' · ')}</p></details>`).join('')}</section>`;
   h+=`<div class="sec">Cómo funciona</div><section class="card">
   <h3 style="font-size:20px">Progresar</h3><p style="margin-top:4px">Doble progresión: cuando completas todas las series en el tope del rango de reps, sube 2,5 kg (barra) o al siguiente par de mancuernas. La app te avisa con «Toca subir peso».</p>
   <h3 style="font-size:20px">Muñeca derecha</h3><p style="margin-top:4px">Priorizamos agarres neutros (mancuernas, agarre en V, kettlebell por los cuernos), straps en tirones pesados y plancha sobre antebrazos. Los ejercicios marcados con «Muñeca» llevan alternativa. Haz siempre el calentamiento de muñeca.</p>
-  <h3 style="font-size:20px">Fuera del gimnasio</h3><ul class="clean"><li>8.000-10.000 pasos diarios.</li><li>7-9 horas de sueño: sin esto la recomposición se frena.</li><li>Creatina monohidrato 3-5 g al día (opcional, la mejor estudiada).</li><li>Cada 2 semanas mira la tendencia: si ni el peso ni la cintura bajan, quita 150 kcal.</li></ul></section>`;
+  <h3 style="font-size:20px">Fuera del gimnasio</h3><ul class="clean"><li>7.000 pasos diarios como mínimo.</li><li>7-9 horas de sueño.</li><li>Creatina monohidrato 3-5 g al día (opcional). Puede subirte algo de peso por agua al principio: no es grasa.</li><li>El cardio suave no te quita músculo ni fuerza.</li><li>Cada 2 semanas mira la tendencia: si ni el peso ni la cintura bajan, quita 150 kcal.</li></ul></section>`;
   h+=`<section class="card"><h3 style="font-size:20px">Tus datos guardados</h3><p class="mute">${mode==='db'?'Se guardan en tu cuenta y se sincronizan entre dispositivos.':'Ahora mismo se guardan solo en este dispositivo.'}</p><button class="btn ghost full" data-act="copyall">Copiar copia de seguridad</button></section>
   <p class="mute" style="text-align:center">Guía general, no consejo médico. Si la muñeca duele al cargar, consúltalo con un fisio.</p>`;
   return h;
 }
 
 /* ---------- INICIO (panel) ---------- */
-const MUSC=[['Pecho',['banca','inclinado','aperturas']],['Espalda',['remobarra','jalonv','remopolea','jalonancho']],['Hombro',['militar','facepull','laterales']],['Brazos',['martillo','triceppolea','curlinc','frances']],['Pierna',['sentadilla','rumano','bulgara','pullthrough','gemelo','muerto','goblet','hipthrust','stepup','swing']],['Core',['pallof','plancha']]];
+const MUSN=['Pecho','Espalda','Hombro','Bíceps','Tríceps','Cuádriceps','Femoral','Glúteo','Gemelo','Core'];
+const MUSW={banca:[['Pecho',1],['Tríceps',.5],['Hombro',.5]],inclinado:[['Pecho',1],['Tríceps',.5],['Hombro',.5]],aperturas:[['Pecho',1]],remobarra:[['Espalda',1],['Bíceps',.5]],remopolea:[['Espalda',1],['Bíceps',.5]],jalonv:[['Espalda',1],['Bíceps',.5]],jalonancho:[['Espalda',1],['Bíceps',.5]],militar:[['Hombro',1],['Tríceps',.5]],facepull:[['Hombro',1]],laterales:[['Hombro',1]],martillo:[['Bíceps',1]],curlinc:[['Bíceps',1]],tricepcabeza:[['Tríceps',1]],triceppolea:[['Tríceps',1]],frances:[['Tríceps',1]],sentadilla:[['Cuádriceps',1],['Glúteo',.5]],bulgara:[['Cuádriceps',1],['Glúteo',.5]],goblet:[['Cuádriceps',1],['Glúteo',.5]],stepup:[['Cuádriceps',1],['Glúteo',.5]],rumano:[['Femoral',1],['Glúteo',.5]],muerto:[['Glúteo',1],['Femoral',.5]],hipthrust:[['Glúteo',1],['Femoral',.5]],pullthrough:[['Glúteo',1],['Femoral',.5]],curlfem:[['Femoral',1]],gemelo:[['Gemelo',1]],pallof:[['Core',1]],plancha:[['Core',1]]};
 function weekMuscles(){
-  const mon=monday(today());const plan={},done={};
-  for(let i=0;i<7;i++){const d=addDays(mon,i);const w=W(d);const ph=phase(d);
-    for(const e of (PROG[w.type]||PROG.rest).ex){plan[e.id]=(plan[e.id]||0)+ph.sets(e.s);done[e.id]=(done[e.id]||0)+((w.ex||{})[e.id]||[]).filter(s=>s.done).length}}
-  return MUSC.map(([n,ids])=>{const p=ids.reduce((a,id)=>a+(plan[id]||0),0),d=ids.reduce((a,id)=>a+(done[id]||0),0);return{n,p,d}}).filter(r=>r.p||r.d);
+  const mon=monday(today()),plan={},done={};
+  const add=(o,id,n)=>(MUSW[id]||[]).forEach(([m,k])=>o[m]=(o[m]||0)+n*k);
+  for(let i=0;i<7;i++){const d=addDays(mon,i),w=W(d),ph=phase(d);
+    for(const e of (PROG[w.type]||PROG.rest).ex)add(plan,e.id,ph.sets(e.s));
+    for(const id in w.ex||{})add(done,id,w.ex[id].filter(s=>s.done).length)}
+  return MUSN.map(n=>({n,p:plan[n]||0,d:done[n]||0})).filter(r=>r.p||r.d);
 }
-function active(d){const w=S['w-'+d],m=S['m-'+d];return!!((w&&(countDone(w)||(w.rest&&Object.values(w.rest).some(Boolean))))||(m&&((m.log||[]).length||Object.values(m.eat||{}).some(Boolean)))||S['b-'+d])}
+function active(d){const w=S['w-'+d],m=S['m-'+d];return!!((w&&(countDone(w)||(w.rest&&Object.values(w.rest).some(Boolean))))||(m&&((m.log||[]).length||Object.values(m.eat||{}).some(Boolean)))||S['b-'+d]||Object.values((S['h-'+d]||{}).on||{}).some(Boolean))}
+const HAB=[['sueno','Dormir 7 h o más','Con poco sueño, lo que pierdes a dieta es más músculo y menos grasa.'],['pasos','7.000 pasos','Cuentan todos, no hace falta que sean seguidos.'],['creatina','Creatina 3-5 g','Opcional, a cualquier hora. No la tomes sin consultarlo si tienes un problema de riñón.']];
 function streak(){let d=today();if(!active(d))d=addDays(d,-1);let n=0;while(active(d)&&n<999){n++;d=addDays(d,-1)}return n}
 function lastPR(){
   const best={};let pr=null;
@@ -806,16 +842,19 @@ function viewInicio(){
   const t=today(),w=W(t),pr=PROG[w.type],ph=phase(t);let h='';
   if(w.type==='rest'){const n=REST_TASKS.filter(x=>(w.rest||{})[x[0]]).length;
     h+=`<button class="go ${n===3?'done':''}" data-act="start"><span><b>Día de descanso</b><span class="s">${n} de 3 hábitos: pasos, movilidad y cardio suave</span></span><span class="ar">›</span></button>`}
-  else{const{done,total}=countSets(w,t);const min=Math.round(pr.ex.reduce((a,e)=>a+ph.sets(e.s)*(e.rest+40),0)/60);
+  else{const{done,total}=countSets(w,t);const min=estMin(pr,ph);
     h+=`<button class="go ${w.fin?'done':''}" data-act="start"><span><b>${w.fin?'Entreno completado':done?'Seguir entreno':'Empezar entreno'}</b><span class="s">${w.fin?`${done} series · ${fmtN(volume(w))} kg`:done?`${done} de ${total} series hechas`:`${pr.ex.length} ejercicios · unos ${min} min · ${esc(ph.n)}`}</span></span><span class="ar">›</span></button>`}
   const mc=macros(),tt=totals(t);
   h+=`<button class="card cardbtn" data-act="gofood"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>Comidas de hoy</b><span class="mute">${tt[0]} / ${mc.pr} g proteína</span></div>
   <div class="tv">${tt[3]}<small style="color:var(--mute)">/ ${mc.kcal} kcal</small></div><div class="kbar"><i style="width:${Math.min(100,tt[3]/mc.kcal*100)}%"></i></div></button>`;
+  const hb=(S['h-'+t]||{}).on||{};
+  if(P().moved&&!P().seenEv)h=`<div class="banner"><b>He actualizado tu plan con la evidencia.</b> Tu objetivo pasa a ${mc.kcal} kcal y cambian algunos ejercicios.<br><button class="lnk" data-act="seeev" style="color:inherit;text-decoration:underline">Ver qué cambia y por qué</button></div>`+h;
+  h+=`<section class="card"><b>Hábitos de hoy</b>${HAB.map(([id,n,d])=>`<div class="chk-row"><button class="eat" data-act="hab" data-id="${id}" aria-pressed="${!!hb[id]}" aria-label="${esc(n)}">${ICON.check}</button><div><b>${esc(n)}</b><div class="mute">${esc(d)}</div></div></div>`).join('')}</section>`;
   const ms=weekMuscles();
-  h+=`<section class="card"><b>Series esta semana</b> <span class="mute">hechas / planificadas</span>${ms.map(r=>`<div class="mrow"><span>${r.n}</span><div class="bar"><i style="width:${r.p?Math.min(100,r.d/r.p*100):0}%"></i></div><b>${r.d}/${r.p}</b></div>`).join('')}
-  <p class="mute" style="margin:4px 0 0">Lo más productivo suele estar entre 10 y 20 series semanales por músculo. Empezamos más bajo por la readaptación y subirá con las fases.</p></section>`;
+  h+=`<section class="card"><b>Series esta semana</b> <span class="mute">hechas / planificadas</span>${ms.map(r=>`<div class="mrow"><span>${r.n}</span><div class="bar"><i style="width:${r.p?Math.min(100,r.d/r.p*100):0}%"></i></div><b>${fmtN(r.d)}/${fmtN(r.p)}</b></div>`).join('')}
+  <p class="mute" style="margin:4px 0 0">Una serie cuenta 1 para el músculo principal y 0,5 para los que ayudan (el press también trabaja tríceps). Más series dan más músculo, pero cada una aporta menos: al pasar la readaptación apuntamos a unas 10 por semana en los grandes.</p></section>`;
   const a=adaptive();
-  h+=`<section class="card adapt"><b>Tus calorías se ajustan solas</b>${a.ok?`<p class="mute" style="margin:4px 0 8px">Comes de media ${a.avgIn} kcal y tu peso va ${a.wk<0?'bajando':'subiendo'} ${fmtN(Math.abs(a.wk))} kg por semana. Tu gasto real es de unas <b style="color:var(--ink)">${a.tdee} kcal</b>.</p>
+  h+=`<section class="card adapt"><b>Tus calorías se ajustan solas</b>${a.ok?`<p class="mute" style="margin:4px 0 8px">Comes de media ${a.avgIn} kcal y tu peso va ${a.wk<0?'bajando':'subiendo'} ${fmtN(Math.abs(a.wk))} kg por semana. Tu gasto real es de unas <b style="color:var(--ink)">${a.tdee} kcal</b>.${a.wk<-.5?' Bajas demasiado rápido para ganar músculo a la vez: come un poco más.':''}</p>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>Objetivo recomendado<br><b class="big">${a.target}</b> kcal</span>${a.target!==mc.kcal?`<button class="btn hot" data-act="useadapt" data-k="${a.target}">Usar este objetivo</button>`:'<span class="mute">Ya es tu objetivo</span>'}</div>`
   :`<p class="mute" style="margin:4px 0 0">Con 2-3 semanas pesándote y apuntando lo que comes, calculo tu gasto real y ajusto el objetivo cada semana. Llevas ${a.w} pesajes y ${a.i} días de comidas en las últimas 3 semanas (necesito 4 y 10).</p>`}</section>`;
   const ws=weights();const last7=ws.filter(x=>x.d>addDays(t,-7)),prev7=ws.filter(x=>x.d>addDays(t,-14)&&x.d<=addDays(t,-7));
@@ -857,14 +896,14 @@ function viewCoach(){
   const last=lastFor(e.id,cur);const topR=parseInt(String(e.r).split('-').pop());
   const up=last&&last.sets.length>=ph.sets(e.s)&&last.sets.every(s=>(s.reps||0)>=topR);
   const unit=e.u==='seg'?'seg':'reps';const editing_=arr[cSet]&&arr[cSet].done;
-  let h=`<section class="coach">${top}<h1>${esc(e.n)}</h1><p class="sub">Serie ${cSet+1} de ${n} · ${esc(e.r)} ${unit} · deja ${ph.rir} en reserva</p>
+  let h=`<section class="coach">${top}<h1>${esc(e.n)}</h1><p class="sub">Serie ${cSet+1} de ${n} · ${esc(e.r)} ${unit} · deja ${rirOf(e,ph)} en reserva</p>${mate(e,pr,ph)?`<p class="sub">Superserie: alterna con ${esc(mate(e,pr,ph).n.toLowerCase())}</p>`:''}
   <div class="cnums"><div class="cn"><label for="ckg">kg</label><input id="ckg" inputmode="decimal" value="${esc(dk)}" placeholder="0"><div class="st"><button data-act="step" data-k="kg" data-v="-1" aria-label="Menos peso">−</button><button data-act="step" data-k="kg" data-v="1" aria-label="Más peso">+</button></div></div>
   <div class="cn"><label for="creps">${unit}</label><input id="creps" inputmode="numeric" value="${esc(dr)}" placeholder="0"><div class="st"><button data-act="step" data-k="reps" data-v="-1" aria-label="Menos">−</button><button data-act="step" data-k="reps" data-v="1" aria-label="Más">+</button></div></div></div>
-  ${last?`<div class="clast">Última vez (${esc(fdate(last.d))}): ${esc(last.sets.map(s=>fmtN(s.kg||0)+' kg × '+(s.reps||0)).join(' · '))}${up?'<br>Lo completaste todo: toca subir peso':''}</div>`:`<div class="clast first">Primera vez: elige un peso con el que te sobren ${ph.rir} reps.</div>`}
+  ${last?`<div class="clast">Última vez (${esc(fdate(last.d))}): ${esc(last.sets.map(s=>fmtN(s.kg||0)+' kg × '+(s.reps||0)).join(' · '))}${up?'<br>Lo completaste todo: toca subir peso':''}</div>`:`<div class="clast first">Primera vez: elige un peso con el que te sobren ${rirOf(e,ph)} reps.</div>`}
   <div class="csets">${Array.from({length:n},(_,i)=>{const s=arr[i]||{};return`<button class="${s.done?'dn':''} ${i===cSet?'cur':''}" data-act="cset" data-i="${i}">S${i+1}${s.done?` · ${fmtN(s.kg||0)}×${s.reps||0} ✓`:''}</button>`}).join('')}<button data-act="cadd" aria-label="Añadir serie">+ serie</button></div>
   <button class="cgo" data-act="cdone">${editing_?'Guardar cambios':'Serie hecha'}</button>
   <div class="cnav"><button data-act="cprev" ${cIdx===0?'style="visibility:hidden"':''}>‹ Anterior</button><button data-act="tech">${showTech?'Ocultar técnica':'Ver técnica'}</button><button data-act="cnext">${cIdx===pr.ex.length-1?'Terminar ›':'Siguiente ›'}</button></div>`;
-  if(showTech)h+=`<div class="ctech"><div class="figbox">${fig(e.id)}</div><div class="pills" style="margin:8px 0">${e.w?'<span class="pill w">Muñeca</span>':''}<span class="pill">${mmss(e.rest)} descanso</span><span class="pill">RIR ${ph.rir}</span></div><p style="margin:0">${esc(e.t)}</p>
+  if(showTech)h+=`<div class="ctech"><div class="figbox">${fig(e.id)}</div><div class="pills" style="margin:8px 0">${e.w?'<span class="pill w">Muñeca</span>':''}<span class="pill">${mmss(e.rest)} descanso</span><span class="pill">RIR ${rirOf(e,ph)}</span></div><p style="margin:0">${esc(e.t)}</p>
   <div class="tl" style="margin-top:12px;color:#9d9991">Descanso manual</div><div class="presets">${[45,60,90,120,180].map(s=>`<button data-act="rt" data-s="${s}">${mmss(s)}</button>`).join('')}</div></div>`;
   if(!done)h+=`<details class="cwarm"><summary>Antes de empezar: calentamiento y muñeca (8 min)</summary><ol><li>3-5 min de bici, comba o marcha rápida.</li><li>Muñecas: 10 círculos por lado, 2×10 flexo-extensiones a cuatro patas y 2×15 con goma.</li><li>Hombros: 15 aperturas con goma y 10 rotaciones externas.</li><li>Primer ejercicio: 2 series de aproximación al 50% y 75%.</li></ol></details>`;
   return h+'</section>';
@@ -950,14 +989,20 @@ $('#view').addEventListener('click',e=>{
     if(kg===null&&reps===null){toast('Pon el peso y las repeticiones');return}
     w.ex=w.ex||{};const a=w.ex[e.id]=w.ex[e.id]||[];while(a.length<=cSet)a.push({});const s=a[cSet];const was=s.done;
     s.kg=kg;s.reps=reps;s.done=true;
-    if(!was){if(P().autoRest!==false)startTimer(e.rest,e.n);if(!w.ses&&cur===today())sesToggle(w,true)}
+    const mt=was?null:mate(e,pr,ph),dn=x=>(w.ex[x.id]||[]).filter(q=>q.done).length;const toMate=mt&&!exDone(mt,w,ph)&&dn(mt)<dn(e);
+    if(!was){if(toMate)T=null;else if(P().autoRest!==false)startTimer(e.rest,e.n);if(!w.ses&&cur===today())sesToggle(w,true)}
     put('w-'+cur,w);
-    if(exDone(e,w,ph)&&!was){const order=pr.ex.map((_,i)=>(cIdx+1+i)%pr.ex.length);const nx=order.find(i=>!exDone(pr.ex[i],w,ph));cIdx=nx===undefined?-1:nx;showTech=false;if(nx!==undefined)toast('Siguiente: '+pr.ex[nx].n)}
+    if(toMate){cIdx=pr.ex.indexOf(mt);showTech=false;toast('Sin descanso: '+mt.n)}
+    else if(mt&&!exDone(mt,w,ph)&&exDone(e,w,ph)||mt&&!exDone(mt,w,ph)&&dn(mt)<=dn(e)){cIdx=pr.ex.indexOf(mt);showTech=false}
+    else if(exDone(e,w,ph)&&!was){const order=pr.ex.map((_,i)=>(cIdx+1+i)%pr.ex.length);const nx=order.find(i=>!exDone(pr.ex[i],w,ph));cIdx=nx===undefined?-1:nx;showTech=false;if(nx!==undefined)toast('Siguiente: '+pr.ex[nx].n)}
     cSet=null;render();scrollTo(0,0);return}
   if(act==='ses'){const w=W(cur);sesToggle(w,!(w.ses&&w.ses.run));put('w-'+cur,w);renderKeep();return}
   if(act==='sesreset'){const w=W(cur);w.ses={acc:0,run:false};put('w-'+cur,w);renderKeep();return}
   if(act==='rt'){startTimer(+b.dataset.s,'Descanso manual');return}
   if(act==='auto'){const p=Object.assign({},P());p.autoRest=!(P().autoRest!==false);put('profile',p);b.setAttribute('aria-checked',p.autoRest);return}
+  if(act==='super'){const p=Object.assign({},P());p.super=!(P().super!==false);put('profile',p);renderKeep();return}
+  if(act==='hab'){const t=today(),o=Object.assign({d:t},S['h-'+t]);o.on=Object.assign({},o.on);o.on[b.dataset.id]=!o.on[b.dataset.id];put('h-'+t,o);renderKeep();return}
+  if(act==='seeev'){const p=Object.assign({},P());p.seenEv=1;put('profile',p);tab='plan';render();$('#ciencia')?.scrollIntoView();return}
   if(act==='finish'){const w=W(cur);w.note=$('#note').value;if(w.ses&&w.ses.run)sesToggle(w,false);if(!w.fin)w.fin=Date.now();put('w-'+cur,w);T=null;render();scrollTo(0,0);toast('Entreno guardado. Buen trabajo');return}
   if(act==='eat'){const m=M(cur);m.eat[b.dataset.s]=!m.eat[b.dataset.s];put('m-'+cur,m);renderKeep();return}
   if(act==='swap'){const m=M(cur);const s=b.dataset.s;m.swap[s]=(mealOf(cur,s).idx+1)%MEALS[s].items.length;put('m-'+cur,m);renderKeep();return}
